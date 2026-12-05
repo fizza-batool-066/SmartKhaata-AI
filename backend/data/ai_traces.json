@@ -1,0 +1,834 @@
+[
+  {
+    "trace_id": "TRACE-B243C211E2",
+    "timestamp": "2026-12-05T08:05:44.266874+00:00",
+    "stage": "text_extraction",
+    "customer_id": "C001",
+    "input": {
+      "text": "Assalamualaikum, 2 kg rice, 5 kg sugar aur 3 litre oil bhej dein."
+    },
+    "extracted_output": {
+      "items": [
+        {
+          "name": "Rice",
+          "quantity": 2.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "name": "Sugar",
+          "quantity": 5.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "name": "Cooking Oil",
+          "quantity": 3.0,
+          "unit": "litre",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        }
+      ],
+      "language_detected": "Roman Urdu",
+      "intent": "order",
+      "memory_references": [],
+      "matched_products": {
+        "Rice": [
+          {
+            "name": "Rice",
+            "sku": "SKU-RICE-001",
+            "unit": "kg",
+            "similarity_score": 1.0,
+            "matched_via": "semantic_tfidf_bilingual"
+          },
+          {
+            "name": "Broken Rice",
+            "sku": "SKU-RICE-004",
+            "unit": "kg",
+            "similarity_score": 0.9957,
+            "matched_via": "semantic_tfidf_bilingual"
+          },
+          {
+            "name": "Sella Rice",
+            "sku": "SKU-RICE-002",
+            "unit": "kg",
+            "similarity_score": 0.9956,
+            "matched_via": "semantic_tfidf_bilingual"
+          }
+        ],
+        "Sugar": [
+          {
+            "name": "Sugar",
+            "sku": "SKU-SUGAR-001",
+            "unit": "kg",
+            "similarity_score": 1.0,
+            "matched_via": "semantic_tfidf_bilingual"
+          }
+        ],
+        "Cooking Oil": [
+          {
+            "name": "Cooking Oil",
+            "sku": "SKU-OIL-001",
+            "unit": "liter",
+            "similarity_score": 1.0,
+            "matched_via": "semantic_tfidf_bilingual"
+          }
+        ]
+      },
+      "backend_order_draft": {
+        "customer_id": "C001",
+        "items": [
+          {
+            "name": "Rice",
+            "quantity": 2.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Sugar",
+            "quantity": 5.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Cooking Oil",
+            "quantity": 3.0,
+            "unit": "litre"
+          }
+        ]
+      },
+      "confidence_score": 0.99
+    },
+    "confidence_score": 0.99,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "{\n  \"language_detected\": \"Roman Urdu\",\n  \"intent\": \"order\",\n  \"items\": [\n    {\n      \"name\": \"Rice\",\n      \"quantity\": 2,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"name\": \"Sugar\",\n      \"quantity\": 5,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"name\": \"Cooking Oil\",\n      \"quantity\": 3,\n      \"unit\": \"litre\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    }\n  ],\n  \"memory_references\": []\n}",
+    "token_usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 196,
+      "total_tokens": 736
+    }
+  },
+  {
+    "trace_id": "TRACE-870084DA4E",
+    "timestamp": "2026-12-05T08:05:44.480584+00:00",
+    "stage": "risk_detection",
+    "customer_id": "C001",
+    "input": {
+      "text": "Assalamualaikum, 2 kg rice, 5 kg sugar aur 3 litre oil bhej dein.",
+      "item_count": 3
+    },
+    "extracted_output": {
+      "risk": true,
+      "risk_level": "medium",
+      "flags": [
+        {
+          "type": "duplicate_message",
+          "severity": "medium",
+          "message": "Duplicate customer message detected within recent window"
+        }
+      ],
+      "requires_owner_review": true,
+      "recommended_action": "Approval required"
+    },
+    "confidence_score": 0.95,
+    "model_name": "deterministic_ai_risk_rules",
+    "model_response": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  {
+    "trace_id": "TRACE-E744DFC9D5",
+    "timestamp": "2026-12-05T08:06:28.769455+00:00",
+    "stage": "voice_transcription",
+    "customer_id": "C001",
+    "input": {
+      "filename": "voice-note.webm",
+      "bytes_length": 80474
+    },
+    "extracted_output": {
+      "transcript": "dal",
+      "language": "ur/en"
+    },
+    "confidence_score": 0.9,
+    "model_name": "gemini-3.5-flash-lite-audio-fallback",
+    "model_response": {
+      "text": "dal",
+      "language": "ur/en",
+      "segments": []
+    },
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  {
+    "trace_id": "TRACE-9243509DE6",
+    "timestamp": "2026-12-05T08:06:48.047808+00:00",
+    "stage": "voice_transcription",
+    "customer_id": "C001",
+    "input": {
+      "filename": "voice-note.webm",
+      "bytes_length": 54392
+    },
+    "extracted_output": {
+      "transcript": "aadha kilo chaval",
+      "language": "ur/en"
+    },
+    "confidence_score": 0.9,
+    "model_name": "gemini-3.5-flash-lite-audio-fallback",
+    "model_response": {
+      "text": "aadha kilo chaval",
+      "language": "ur/en",
+      "segments": []
+    },
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  {
+    "trace_id": "TRACE-F01F696952",
+    "timestamp": "2026-12-05T08:06:51.797616+00:00",
+    "stage": "text_extraction",
+    "customer_id": "C001",
+    "input": {
+      "text": "aadha kilo chaval"
+    },
+    "extracted_output": {
+      "items": [
+        {
+          "name": "Rice",
+          "quantity": 0.5,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.95
+        }
+      ],
+      "language_detected": "Roman Urdu",
+      "intent": "order",
+      "memory_references": [],
+      "matched_products": {
+        "Rice": [
+          {
+            "name": "Rice",
+            "sku": "SKU-RICE-001",
+            "unit": "kg",
+            "similarity_score": 1.0,
+            "matched_via": "semantic_tfidf_bilingual"
+          },
+          {
+            "name": "Broken Rice",
+            "sku": "SKU-RICE-004",
+            "unit": "kg",
+            "similarity_score": 0.9957,
+            "matched_via": "semantic_tfidf_bilingual"
+          },
+          {
+            "name": "Sella Rice",
+            "sku": "SKU-RICE-002",
+            "unit": "kg",
+            "similarity_score": 0.9956,
+            "matched_via": "semantic_tfidf_bilingual"
+          }
+        ]
+      },
+      "backend_order_draft": {
+        "customer_id": "C001",
+        "items": [
+          {
+            "name": "Rice",
+            "quantity": 0.5,
+            "unit": "kg"
+          }
+        ]
+      },
+      "confidence_score": 0.95
+    },
+    "confidence_score": 0.95,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "{\"language_detected\": \"Roman Urdu\", \"intent\": \"order\", \"items\": [{\"name\": \"Rice\", \"quantity\": 0.5, \"unit\": \"kg\", \"brand\": \"\", \"reference\": \"\", \"confidence\": 0.95}], \"memory_references\": []}",
+    "token_usage": {
+      "prompt_tokens": 526,
+      "completion_tokens": 62,
+      "total_tokens": 588
+    }
+  },
+  {
+    "trace_id": "TRACE-84292FC1C2",
+    "timestamp": "2026-12-05T08:54:34.440586+00:00",
+    "stage": "image_ocr",
+    "customer_id": "C001",
+    "input": {
+      "filename": "list.jpeg",
+      "width": 900,
+      "height": 1600,
+      "mime_type": "image/jpeg"
+    },
+    "extracted_output": {
+      "raw_text": "चीनी 5 किलो\nانڈے 1 درجن\nماچس 5 ڈبے\nلوبیا 5 کلو\nچاول 10 کلو"
+    },
+    "confidence_score": 0.9,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "चीनी 5 किलो\nانڈے 1 درجن\nماچس 5 ڈبے\nلوبیا 5 کلو\nچاول 10 کلو",
+    "token_usage": {
+      "prompt_tokens": 1210,
+      "completion_tokens": 35,
+      "total_tokens": 1245
+    }
+  },
+  {
+    "trace_id": "TRACE-2B46DE1921",
+    "timestamp": "2026-12-05T08:54:38.137931+00:00",
+    "stage": "text_extraction",
+    "customer_id": "C001",
+    "input": {
+      "text": "चीनी 5 किलो\nانڈے 1 درجن\nماچس 5 ڈبے\nلوبیا 5 کلو\nچاول 10 کلو"
+    },
+    "extracted_output": {
+      "items": [
+        {
+          "item": "चीनी",
+          "name": "Sugar",
+          "quantity": 5.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "item": "انڈے",
+          "name": "Eggs",
+          "quantity": 1.0,
+          "unit": "dozen",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "item": "ماچس",
+          "name": "Matchbox",
+          "quantity": 5.0,
+          "unit": "pack",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.95
+        },
+        {
+          "item": "لوبیا",
+          "name": "Lobia",
+          "quantity": 5.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "item": "چاول",
+          "name": "Rice",
+          "quantity": 10.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        }
+      ],
+      "language_detected": "ur",
+      "intent": "order",
+      "memory_references": [],
+      "matched_products": {
+        "Sugar": [
+          {
+            "name": "Sugar",
+            "sku": "SKU-SUGAR-001",
+            "unit": "kg",
+            "price": 160.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Super Kernel Rice",
+            "sku": "SKU-RICE-003",
+            "unit": "kg",
+            "price": 380.0,
+            "similarity_score": 0.2228,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          }
+        ],
+        "Eggs": [
+          {
+            "name": "Eggs",
+            "sku": "SKU-EGG-001",
+            "unit": "dozen",
+            "price": 360.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Olpers Milk",
+            "sku": "SKU-MILK-001",
+            "unit": "liter",
+            "price": 310.0,
+            "similarity_score": 0.2016,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          }
+        ],
+        "Matchbox": [],
+        "Lobia": [],
+        "Rice": [
+          {
+            "name": "Super Kernel Rice",
+            "sku": "SKU-RICE-003",
+            "unit": "kg",
+            "price": 380.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Sella Rice",
+            "sku": "SKU-RICE-002",
+            "unit": "kg",
+            "price": 350.0,
+            "similarity_score": 0.9108,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Broken Rice",
+            "sku": "SKU-RICE-004",
+            "unit": "kg",
+            "price": 210.0,
+            "similarity_score": 0.9033,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Rice",
+            "sku": "SKU-RICE-001",
+            "unit": "kg",
+            "price": 320.0,
+            "similarity_score": 0.84,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          }
+        ]
+      },
+      "clarification_prompts": [],
+      "confirmation_prompt": null,
+      "backend_order_draft": {
+        "customer_id": "C001",
+        "items": [
+          {
+            "name": "Sugar",
+            "quantity": 5.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Eggs",
+            "quantity": 1.0,
+            "unit": "dozen"
+          },
+          {
+            "name": "Matchbox",
+            "quantity": 5.0,
+            "unit": "pack"
+          },
+          {
+            "name": "Lobia",
+            "quantity": 5.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Super Kernel Rice",
+            "quantity": 10.0,
+            "unit": "kg"
+          }
+        ]
+      },
+      "confidence_score": 0.982
+    },
+    "confidence_score": 0.982,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "{\n  \"language_detected\": \"ur\",\n  \"intent\": \"order\",\n  \"items\": [\n    {\n      \"item\": \"चीनी\",\n      \"name\": \"Sugar\",\n      \"quantity\": 5,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"item\": \"انڈے\",\n      \"name\": \"Eggs\",\n      \"quantity\": 1,\n      \"unit\": \"dozen\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"item\": \"ماچس\",\n      \"name\": \"Matchbox\",\n      \"quantity\": 5,\n      \"unit\": \"pack\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.95\n    },\n    {\n      \"item\": \"لوبیا\",\n      \"name\": \"Lobia\",\n      \"quantity\": 5,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"item\": \"چاول\",\n      \"name\": \"Rice\",\n      \"quantity\": 10,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    }\n  ],\n  \"memory_references\": []\n}",
+    "token_usage": {
+      "prompt_tokens": 740,
+      "completion_tokens": 347,
+      "total_tokens": 1087
+    }
+  },
+  {
+    "trace_id": "TRACE-A9EFDE26ED",
+    "timestamp": "2026-12-05T08:55:55.537007+00:00",
+    "stage": "text_extraction",
+    "customer_id": "C001",
+    "input": {
+      "text": "2 kg chawal, dedh dozen anday, aur wohi doodh jo pichli baar liya tha"
+    },
+    "extracted_output": {
+      "items": [
+        {
+          "item": "chawal",
+          "name": "chawal",
+          "quantity": 2.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "item": "anday",
+          "name": "Eggs",
+          "quantity": 1.5,
+          "unit": "dozen",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.98
+        },
+        {
+          "item": "doodh",
+          "name": "Milk",
+          "quantity": "",
+          "unit": "liter",
+          "brand": "",
+          "reference": "wohi doodh jo pichli baar liya tha",
+          "confidence": 0.95
+        }
+      ],
+      "language_detected": "Roman Urdu",
+      "intent": "order",
+      "memory_references": [
+        {
+          "phrase": "wohi doodh jo pichli baar liya tha",
+          "item_hint": "Milk",
+          "candidate_products": [
+            "Olpers Milk"
+          ],
+          "last_order_items": [
+            {
+              "name": "Super Kernel Rice",
+              "quantity": 2.0,
+              "unit": "kg"
+            },
+            {
+              "name": "Olpers Milk",
+              "quantity": 1.0,
+              "unit": "liter"
+            }
+          ]
+        }
+      ],
+      "matched_products": {
+        "chawal": [
+          {
+            "name": "Super Kernel Rice",
+            "sku": "SKU-RICE-003",
+            "unit": "kg",
+            "price": 380.0,
+            "similarity_score": 0.9246,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Rice",
+            "sku": "SKU-RICE-001",
+            "unit": "kg",
+            "price": 320.0,
+            "similarity_score": 0.815,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Sella Rice",
+            "sku": "SKU-RICE-002",
+            "unit": "kg",
+            "price": 350.0,
+            "similarity_score": 0.7971,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Broken Rice",
+            "sku": "SKU-RICE-004",
+            "unit": "kg",
+            "price": 210.0,
+            "similarity_score": 0.7928,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          }
+        ],
+        "Eggs": [
+          {
+            "name": "Eggs",
+            "sku": "SKU-EGG-001",
+            "unit": "dozen",
+            "price": 360.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Olpers Milk",
+            "sku": "SKU-MILK-001",
+            "unit": "liter",
+            "price": 310.0,
+            "similarity_score": 0.2016,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          }
+        ],
+        "Milk": [
+          {
+            "name": "Olpers Milk",
+            "sku": "SKU-MILK-001",
+            "unit": "liter",
+            "price": 310.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Tarang Milk",
+            "sku": "SKU-MILK-002",
+            "unit": "liter",
+            "price": 290.0,
+            "similarity_score": 0.9011,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          }
+        ]
+      },
+      "clarification_prompts": [],
+      "confirmation_prompt": null,
+      "backend_order_draft": {
+        "customer_id": "C001",
+        "items": [
+          {
+            "name": "Super Kernel Rice",
+            "quantity": 2.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Eggs",
+            "quantity": 1.5,
+            "unit": "dozen"
+          },
+          {
+            "name": "Olpers Milk",
+            "quantity": 1.0,
+            "unit": "liter"
+          }
+        ]
+      },
+      "confidence_score": 0.9733
+    },
+    "confidence_score": 0.9733,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "{\n  \"language_detected\": \"Roman Urdu\",\n  \"intent\": \"order\",\n  \"items\": [\n    {\n      \"item\": \"chawal\",\n      \"name\": \"chawal\",\n      \"quantity\": 2,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"item\": \"anday\",\n      \"name\": \"Eggs\",\n      \"quantity\": 1.5,\n      \"unit\": \"dozen\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.98\n    },\n    {\n      \"item\": \"doodh\",\n      \"name\": \"Milk\",\n      \"quantity\": \"\",\n      \"unit\": \"liter\",\n      \"brand\": \"\",\n      \"reference\": \"wohi doodh jo pichli baar liya tha\",\n      \"confidence\": 0.95\n    }\n  ],\n  \"memory_references\": [\n    \"wohi doodh jo pichli baar liya tha\"\n  ]\n}",
+    "token_usage": {
+      "prompt_tokens": 728,
+      "completion_tokens": 253,
+      "total_tokens": 981
+    }
+  },
+  {
+    "trace_id": "TRACE-D69E192899",
+    "timestamp": "2026-12-05T08:55:55.754544+00:00",
+    "stage": "risk_detection",
+    "customer_id": "C001",
+    "input": {
+      "text": "2 kg chawal, dedh dozen anday, aur wohi doodh jo pichli baar liya tha",
+      "item_count": 3
+    },
+    "extracted_output": {
+      "risk": false,
+      "risk_level": "none",
+      "flags": [],
+      "requires_owner_review": false,
+      "recommended_action": "Proceed"
+    },
+    "confidence_score": 0.9,
+    "model_name": "deterministic_ai_risk_rules",
+    "model_response": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  {
+    "trace_id": "TRACE-177091F11C",
+    "timestamp": "2026-12-05T09:01:39.964505+00:00",
+    "stage": "text_extraction",
+    "customer_id": "C001",
+    "input": {
+      "text": "500 kg sugar aur 10 litre Olpers milk bhej dein."
+    },
+    "extracted_output": {
+      "items": [
+        {
+          "item": "sugar",
+          "name": "Sugar",
+          "quantity": 500.0,
+          "unit": "kg",
+          "brand": "",
+          "reference": "",
+          "confidence": 0.99
+        },
+        {
+          "item": "milk",
+          "name": "Milk",
+          "quantity": 10.0,
+          "unit": "liter",
+          "brand": "Olpers",
+          "reference": "",
+          "confidence": 0.99
+        }
+      ],
+      "language_detected": "Roman Urdu",
+      "intent": "order",
+      "memory_references": [],
+      "matched_products": {
+        "Sugar": [
+          {
+            "name": "Sugar",
+            "sku": "SKU-SUGAR-001",
+            "unit": "kg",
+            "price": 160.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Super Kernel Rice",
+            "sku": "SKU-RICE-003",
+            "unit": "kg",
+            "price": 380.0,
+            "similarity_score": 0.2228,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          }
+        ],
+        "Milk": [
+          {
+            "name": "Olpers Milk",
+            "sku": "SKU-MILK-001",
+            "unit": "liter",
+            "price": 310.0,
+            "similarity_score": 1.0,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Tarang Milk",
+            "sku": "SKU-MILK-002",
+            "unit": "liter",
+            "price": 290.0,
+            "similarity_score": 0.8968,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": false,
+            "learned_from_owner": false
+          },
+          {
+            "name": "Super Kernel Rice",
+            "sku": "SKU-RICE-003",
+            "unit": "kg",
+            "price": 380.0,
+            "similarity_score": 0.2176,
+            "matched_via": "fuzzy_semantic_history",
+            "resolved_from_history": true,
+            "learned_from_owner": false
+          }
+        ]
+      },
+      "clarification_prompts": [],
+      "confirmation_prompt": null,
+      "backend_order_draft": {
+        "customer_id": "C001",
+        "items": [
+          {
+            "name": "Sugar",
+            "quantity": 500.0,
+            "unit": "kg"
+          },
+          {
+            "name": "Olpers Milk",
+            "quantity": 10.0,
+            "unit": "liter"
+          }
+        ]
+      },
+      "confidence_score": 0.99
+    },
+    "confidence_score": 0.99,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_response": "{\n  \"language_detected\": \"Roman Urdu\",\n  \"intent\": \"order\",\n  \"items\": [\n    {\n      \"item\": \"sugar\",\n      \"name\": \"Sugar\",\n      \"quantity\": 500,\n      \"unit\": \"kg\",\n      \"brand\": \"\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    },\n    {\n      \"item\": \"milk\",\n      \"name\": \"Milk\",\n      \"quantity\": 10,\n      \"unit\": \"liter\",\n      \"brand\": \"Olpers\",\n      \"reference\": \"\",\n      \"confidence\": 0.99\n    }\n  ],\n  \"memory_references\": []\n}",
+    "token_usage": {
+      "prompt_tokens": 721,
+      "completion_tokens": 165,
+      "total_tokens": 886
+    }
+  },
+  {
+    "trace_id": "TRACE-6F291ECB2D",
+    "timestamp": "2026-12-05T09:01:40.104090+00:00",
+    "stage": "risk_detection",
+    "customer_id": "C001",
+    "input": {
+      "text": "500 kg sugar aur 10 litre Olpers milk bhej dein.",
+      "item_count": 2
+    },
+    "extracted_output": {
+      "risk": true,
+      "risk_level": "high",
+      "flags": [
+        {
+          "type": "unrealistic_household_order",
+          "severity": "high",
+          "message": "500 kg detected for Sugar. Did you mean 5 kg?"
+        }
+      ],
+      "requires_owner_review": true,
+      "recommended_action": "Approval required"
+    },
+    "confidence_score": 0.95,
+    "model_name": "deterministic_ai_risk_rules",
+    "model_response": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  }
+]

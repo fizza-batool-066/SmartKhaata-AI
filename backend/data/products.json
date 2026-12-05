@@ -1,0 +1,175 @@
+[
+  {
+    "sku": "SKU-RICE-001",
+    "name": "Rice",
+    "category": "Grains",
+    "price": 320.0,
+    "unit": "kg",
+    "available_stock": 80.0,
+    "low_stock_threshold": 15.0,
+    "bulk_pricing": {
+      "min_quantity": 10.0,
+      "bulk_price": 300.0
+    },
+    "alternative_products": [
+      "Super Kernel Rice",
+      "Sella Rice"
+    ]
+  },
+  {
+    "sku": "SKU-RICE-002",
+    "name": "Sella Rice",
+    "category": "Grains",
+    "price": 350.0,
+    "unit": "kg",
+    "available_stock": 40.0,
+    "low_stock_threshold": 10.0,
+    "bulk_pricing": {
+      "min_quantity": 10.0,
+      "bulk_price": 330.0
+    },
+    "alternative_products": [
+      "Super Kernel Rice",
+      "Rice"
+    ]
+  },
+  {
+    "sku": "SKU-RICE-003",
+    "name": "Super Kernel Rice",
+    "category": "Grains",
+    "price": 380.0,
+    "unit": "kg",
+    "available_stock": 55.0,
+    "low_stock_threshold": 12.0,
+    "bulk_pricing": {
+      "min_quantity": 10.0,
+      "bulk_price": 355.0
+    },
+    "alternative_products": [
+      "Sella Rice",
+      "Rice"
+    ]
+  },
+  {
+    "sku": "SKU-RICE-004",
+    "name": "Broken Rice",
+    "category": "Grains",
+    "price": 210.0,
+    "unit": "kg",
+    "available_stock": 35.0,
+    "low_stock_threshold": 10.0,
+    "bulk_pricing": {
+      "min_quantity": 10.0,
+      "bulk_price": 195.0
+    },
+    "alternative_products": [
+      "Rice"
+    ]
+  },
+  {
+    "sku": "SKU-MILK-001",
+    "name": "Olpers Milk",
+    "category": "Dairy",
+    "price": 310.0,
+    "unit": "liter",
+    "available_stock": 0.0,
+    "low_stock_threshold": 10.0,
+    "bulk_pricing": {
+      "min_quantity": 12.0,
+      "bulk_price": 295.0
+    },
+    "alternative_products": [
+      "Tarang Milk",
+      "MilkPak"
+    ]
+  },
+  {
+    "sku": "SKU-MILK-002",
+    "name": "Tarang Milk",
+    "category": "Dairy",
+    "price": 290.0,
+    "unit": "liter",
+    "available_stock": 24.0,
+    "low_stock_threshold": 10.0,
+    "bulk_pricing": {
+      "min_quantity": 12.0,
+      "bulk_price": 275.0
+    },
+    "alternative_products": [
+      "Olpers Milk"
+    ]
+  },
+  {
+    "sku": "SKU-EGG-001",
+    "name": "Eggs",
+    "category": "Dairy",
+    "price": 360.0,
+    "unit": "dozen",
+    "available_stock": 20.0,
+    "low_stock_threshold": 6.0,
+    "bulk_pricing": {
+      "min_quantity": 5.0,
+      "bulk_price": 340.0
+    },
+    "alternative_products": []
+  },
+  {
+    "sku": "SKU-SUGAR-001",
+    "name": "Sugar",
+    "category": "Pantry",
+    "price": 160.0,
+    "unit": "kg",
+    "available_stock": 60.0,
+    "low_stock_threshold": 15.0,
+    "bulk_pricing": {
+      "min_quantity": 10.0,
+      "bulk_price": 150.0
+    },
+    "alternative_products": [
+      "Brown Sugar"
+    ]
+  },
+  {
+    "sku": "SKU-FLOUR-001",
+    "name": "Wheat Flour",
+    "category": "Grains",
+    "price": 145.0,
+    "unit": "kg",
+    "available_stock": 8.0,
+    "low_stock_threshold": 15.0,
+    "bulk_pricing": {
+      "min_quantity": 20.0,
+      "bulk_price": 135.0
+    },
+    "alternative_products": []
+  },
+  {
+    "sku": "SKU-OIL-001",
+    "name": "Cooking Oil",
+    "category": "Oils & Ghee",
+    "price": 540.0,
+    "unit": "liter",
+    "available_stock": 30.0,
+    "low_stock_threshold": 10.0,
+    "bulk_pricing": {
+      "min_quantity": 5.0,
+      "bulk_price": 515.0
+    },
+    "alternative_products": [
+      "Banaspati Ghee"
+    ]
+  },
+  {
+    "sku": "SKU-TEA-001",
+    "name": "Tapal Danedar Tea",
+    "category": "Beverages",
+    "price": 1450.0,
+    "unit": "pack",
+    "available_stock": 5.0,
+    "low_stock_threshold": 8.0,
+    "bulk_pricing": null,
+    "alternative_products": [
+      "Lipton Yellow Label"
+    ]
+  }
+]

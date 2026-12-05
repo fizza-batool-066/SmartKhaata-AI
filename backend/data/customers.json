@@ -1,0 +1,47 @@
+[
+  {
+    "customer_id": "C001",
+    "name": "Ahmed Khan",
+    "shop_name": "Khan Brothers Mart",
+    "category": "Wholesale",
+    "phone": "0300-1234567",
+    "address": "Shop 14, Main Bazaar, Lahore",
+    "previous_orders": [
+      "ORD-0001"
+    ],
+    "favourite_products": [
+      "Super Kernel Rice",
+      "Olpers Milk",
+      "Eggs"
+    ],
+    "credit_limit": 10000.0,
+    "current_balance": 2000.0,
+    "payment_history": []
+  },
+  {
+    "customer_id": "C002",
+    "name": "Fatima Bibi",
+    "phone": "0321-9876543",
+    "previous_orders": [],
+    "favourite_products": [
+      "Tarang Milk",
+      "Wheat Flour"
+    ],
+    "credit_limit": 5000.0,
+    "current_balance": 4700.0
+  },
+  {
+    "customer_id": "C003",
+    "name": "Usman Tariq",
+    "phone": "0333-4567890",
+    "previous_orders": [
+      "ORD-0002"
+    ],
+    "favourite_products": [
+      "Sugar",
+      "Tapal Danedar Tea"
+    ],
+    "credit_limit": 15000.0,
+    "current_balance": 1500.0
+  }
+]

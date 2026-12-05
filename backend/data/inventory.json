@@ -1,0 +1,90 @@
+[
+  {
+    "sku": "SKU-RICE-001",
+    "product_name": "Rice",
+    "unit": "kg",
+    "available_stock": 80.0,
+    "low_stock_threshold": 15.0,
+    "updated_at": "2026-12-05T08:12:12.904615+00:00"
+  },
+  {
+    "sku": "SKU-RICE-002",
+    "product_name": "Sella Rice",
+    "unit": "kg",
+    "available_stock": 40.0,
+    "low_stock_threshold": 10.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-RICE-003",
+    "product_name": "Super Kernel Rice",
+    "unit": "kg",
+    "available_stock": 55.0,
+    "low_stock_threshold": 12.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-RICE-004",
+    "product_name": "Broken Rice",
+    "unit": "kg",
+    "available_stock": 35.0,
+    "low_stock_threshold": 10.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-MILK-001",
+    "product_name": "Olpers Milk",
+    "unit": "liter",
+    "available_stock": 0.0,
+    "low_stock_threshold": 10.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-MILK-002",
+    "product_name": "Tarang Milk",
+    "unit": "liter",
+    "available_stock": 24.0,
+    "low_stock_threshold": 10.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-EGG-001",
+    "product_name": "Eggs",
+    "unit": "dozen",
+    "available_stock": 20.0,
+    "low_stock_threshold": 6.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-SUGAR-001",
+    "product_name": "Sugar",
+    "unit": "kg",
+    "available_stock": 60.0,
+    "low_stock_threshold": 15.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-FLOUR-001",
+    "product_name": "Wheat Flour",
+    "unit": "kg",
+    "available_stock": 8.0,
+    "low_stock_threshold": 15.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-OIL-001",
+    "product_name": "Cooking Oil",
+    "unit": "liter",
+    "available_stock": 30.0,
+    "low_stock_threshold": 10.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  },
+  {
+    "sku": "SKU-TEA-001",
+    "product_name": "Tapal Danedar Tea",
+    "unit": "pack",
+    "available_stock": 5.0,
+    "low_stock_threshold": 8.0,
+    "updated_at": "2026-12-05T07:00:00+00:00"
+  }
+]
