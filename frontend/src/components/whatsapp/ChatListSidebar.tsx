@@ -1,9 +1,11 @@
 import { Search, Sparkles } from "lucide-react";
-import type { WhatsAppConversation } from "@/types/whatsapp";
+import { VerificationBadge } from "@/components/whatsapp/VerificationBadge";
+import type { CustomerVerificationStatus, WhatsAppConversation } from "@/types/whatsapp";
 import { cn } from "@/lib/utils";
 
 interface ChatListSidebarProps {
   conversations: WhatsAppConversation[];
+  verificationByConvId: Record<string, CustomerVerificationStatus>;
   selectedId: string;
   searchQuery: string;
   onSearchChange: (value: string) => void;
@@ -13,6 +15,7 @@ interface ChatListSidebarProps {
 
 export function ChatListSidebar({
   conversations,
+  verificationByConvId,
   selectedId,
   searchQuery,
   onSearchChange,
@@ -99,7 +102,14 @@ export function ChatListSidebar({
                     </span>
                   </div>
 
-                  <div className="mt-0.5 flex items-center justify-between gap-2">
+                  <div className="mt-1">
+                    <VerificationBadge
+                      status={verificationByConvId[conv.id] || "UNKNOWN"}
+                      compact
+                    />
+                  </div>
+
+                  <div className="mt-1 flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-[#6B7280]">
                       {lastMsg ? lastMsg.text : "No messages yet"}
                     </p>

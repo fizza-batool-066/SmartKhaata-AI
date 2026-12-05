@@ -10,26 +10,32 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { VerificationBadge } from "@/components/whatsapp/VerificationBadge";
 import type { Order } from "@/types";
+import type { SenderVerificationResult } from "@/utils/phoneVerification";
 import type { WhatsAppConversation } from "@/types/whatsapp";
 import { formatCurrency, formatDate } from "@/utils/formatters";
 
 interface CustomerDetailsPanelProps {
   conversation: WhatsAppConversation;
+  verification: SenderVerificationResult;
   recentOrders: Order[];
   onClose: () => void;
   onViewCustomerProfile: () => void;
   onViewOrderHistory: () => void;
   onCreateOrder: () => void;
+  onOpenRegisterCustomer: () => void;
 }
 
 export function CustomerDetailsPanel({
   conversation,
+  verification,
   recentOrders,
   onClose,
   onViewCustomerProfile,
   onViewOrderHistory,
   onCreateOrder,
+  onOpenRegisterCustomer,
 }: CustomerDetailsPanelProps) {
   const creditRatio =
     conversation.creditLimit > 0
@@ -61,12 +67,18 @@ export function CustomerDetailsPanel({
           </h3>
           <p className="text-xs text-[#6B7280]">{conversation.customerSubtitle}</p>
           <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-            <Badge variant="neutral">{conversation.customerId}</Badge>
+            <VerificationBadge status={verification.status} />
+            {conversation.customerId && (
+              <Badge variant="neutral">{conversation.customerId}</Badge>
+            )}
             <Badge variant="default">{conversation.category}</Badge>
           </div>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-[#6B7280]">
             <Phone className="h-3.5 w-3.5" />
             {conversation.phone}
+          </p>
+          <p className="mt-1.5 text-[10px] leading-relaxed text-[#6B7280]">
+            {verification.validation.verificationNote}
           </p>
         </div>
 
@@ -162,7 +174,17 @@ export function CustomerDetailsPanel({
 
         {/* Quick Actions */}
         <div className="space-y-2 border-t border-[#E5E7EB] pt-3">
-          <Button className="w-full" size="sm" onClick={onCreateOrder}>
+          {verification.status === "UNKNOWN" && (
+            <Button className="w-full" size="sm" onClick={onOpenRegisterCustomer}>
+              Register Customer
+            </Button>
+          )}
+          <Button
+            className="w-full"
+            size="sm"
+            disabled={verification.status !== "REGISTERED"}
+            onClick={onCreateOrder}
+          >
             <Plus className="h-3.5 w-3.5" />
             Create Order
           </Button>
@@ -170,6 +192,7 @@ export function CustomerDetailsPanel({
             className="w-full"
             size="sm"
             variant="outline"
+            disabled={!conversation.customerId}
             onClick={onViewCustomerProfile}
           >
             <User className="h-3.5 w-3.5" />

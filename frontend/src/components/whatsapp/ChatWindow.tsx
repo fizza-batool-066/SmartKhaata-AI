@@ -1,6 +1,8 @@
 import * as React from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
+  Ban,
   Bot,
   Check,
   CheckCheck,
@@ -15,17 +17,21 @@ import {
   Play,
   Search,
   Send,
+  ShieldAlert,
   Smile,
   Sparkles,
   UserPlus,
   X,
 } from "lucide-react";
+import { VerificationBadge } from "@/components/whatsapp/VerificationBadge";
 import { WhatsAppAIOrderCard } from "@/components/whatsapp/WhatsAppAIOrderCard";
+import type { SenderVerificationResult } from "@/utils/phoneVerification";
 import type { WhatsAppConversation, WhatsAppMessage } from "@/types/whatsapp";
 import { cn } from "@/lib/utils";
 
 interface ChatWindowProps {
   conversation: WhatsAppConversation;
+  verification: SenderVerificationResult;
   aiLoadingMsgId: string | null;
   detailsOpen: boolean;
   onBackMobile: () => void;
@@ -40,6 +46,9 @@ interface ChatWindowProps {
   onSendToApproval: (messageId: string) => void;
   onConfirmOrder: (messageId: string) => void;
   onRejectOrder: (messageId: string) => void;
+  onOpenRegisterCustomer: () => void;
+  onManualReviewSender: () => void;
+  onRejectSender: () => void;
 }
 
 const QUICK_REPLIES = [
@@ -53,6 +62,7 @@ const EMOJIS = ["👍", "🙏", "✅", "📦", "🛒", "😊", "🍚", "🥛"];
 
 export function ChatWindow({
   conversation,
+  verification,
   aiLoadingMsgId,
   detailsOpen,
   onBackMobile,
@@ -67,6 +77,9 @@ export function ChatWindow({
   onSendToApproval,
   onConfirmOrder,
   onRejectOrder,
+  onOpenRegisterCustomer,
+  onManualReviewSender,
+  onRejectSender,
 }: ChatWindowProps) {
   const [draft, setDraft] = React.useState("");
   const [searchOpen, setSearchOpen] = React.useState(false);
@@ -145,7 +158,10 @@ export function ChatWindow({
           </div>
 
           <div>
-            <h3 className="text-sm font-bold text-[#111827]">{conversation.customerName}</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-[#111827]">{conversation.customerName}</h3>
+              <VerificationBadge status={verification.status} compact />
+            </div>
             <p className="text-xs text-[#6B7280]">
               {conversation.online ? "Online" : "Offline"} • {conversation.phone}
             </p>
@@ -221,6 +237,102 @@ export function ChatWindow({
           </div>
         </div>
       </div>
+
+      {/* Verification Status Warning Banner */}
+      {verification.status === "UNKNOWN" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+            <div>
+              <p className="font-semibold">
+                Unknown Customer ({conversation.phone}) — Not in customer records.
+              </p>
+              <p className="text-[11px] text-amber-800">
+                Order cannot be auto-confirmed or linked to existing customers.{" "}
+                {verification.validation.verificationNote}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onOpenRegisterCustomer}
+              className="rounded-lg bg-[#4D7C0F] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#3F6212]"
+            >
+              Register Customer
+            </button>
+            <button
+              type="button"
+              onClick={onManualReviewSender}
+              className="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              Manual Review
+            </button>
+            <button
+              type="button"
+              onClick={onRejectSender}
+              className="rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#DC2626] hover:bg-red-50"
+            >
+              Reject
+            </button>
+          </div>
+        </div>
+      )}
+
+      {verification.status === "INVALID" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-900">
+          <div className="flex items-start gap-2">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+            <div>
+              <p className="font-semibold">
+                Invalid Number ({conversation.phone}) — {verification.validation.reason}
+              </p>
+              <p className="text-[11px] text-red-800">
+                Registration and order creation are disabled until a valid country-code number is provided.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenRegisterCustomer}
+            className="rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#DC2626] hover:bg-red-100"
+          >
+            Fix Number & Register
+          </button>
+        </div>
+      )}
+
+      {verification.status === "BLOCKED" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-900">
+          <div className="flex items-start gap-2">
+            <Ban className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
+            <div>
+              <p className="font-semibold">
+                Blocked Customer ({conversation.phone}) — Automatic order processing disabled.
+              </p>
+              <p className="text-[11px] text-red-800">
+                Shopkeeper may manually review or reject this conversation.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onManualReviewSender}
+              className="rounded-lg border border-red-300 bg-white px-2.5 py-1 text-xs font-semibold text-red-900 hover:bg-red-100"
+            >
+              Manual Review
+            </button>
+            <button
+              type="button"
+              onClick={onRejectSender}
+              className="rounded-lg bg-[#DC2626] px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
+            >
+              Reject
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* In-Chat Search Bar */}
       {searchOpen && (
@@ -343,14 +455,20 @@ export function ChatWindow({
                   {/* Process with AI Action */}
                   {!isOutgoing && msg.isOrderMessage && !msg.aiResult && !isAnalyzing && (
                     <div className="mt-2 border-t border-slate-100 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => onProcessWithAI(msg.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1ebe5d]"
-                      >
-                        <Bot className="h-3.5 w-3.5" />
-                        Process with AI
-                      </button>
+                      {verification.status === "INVALID" || verification.status === "BLOCKED" ? (
+                        <p className="text-[11px] font-medium text-[#DC2626]">
+                          Automatic AI order processing blocked ({verification.status.toLowerCase()} sender).
+                        </p>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onProcessWithAI(msg.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1ebe5d]"
+                        >
+                          <Bot className="h-3.5 w-3.5" />
+                          Process with AI
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -366,11 +484,13 @@ export function ChatWindow({
                   {msg.aiResult && (
                     <WhatsAppAIOrderCard
                       result={msg.aiResult}
+                      verificationStatus={verification.status}
                       onViewDetails={() => onViewOrderDetails(msg)}
                       onEditOrder={() => onEditOrder(msg)}
                       onSendToApproval={() => onSendToApproval(msg.id)}
                       onConfirmOrder={() => onConfirmOrder(msg.id)}
                       onRejectOrder={() => onRejectOrder(msg.id)}
+                      onRegisterCustomer={onOpenRegisterCustomer}
                     />
                   )}
                 </div>

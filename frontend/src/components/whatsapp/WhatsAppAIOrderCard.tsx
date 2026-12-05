@@ -9,27 +9,32 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import type { WhatsAppAIResult } from "@/types/whatsapp";
+import type { CustomerVerificationStatus, WhatsAppAIResult } from "@/types/whatsapp";
 import { formatCurrency } from "@/utils/formatters";
 
 interface WhatsAppAIOrderCardProps {
   result: WhatsAppAIResult;
+  verificationStatus: CustomerVerificationStatus;
   onViewDetails: () => void;
   onEditOrder: () => void;
   onSendToApproval: () => void;
   onConfirmOrder: () => void;
   onRejectOrder: () => void;
+  onRegisterCustomer?: () => void;
 }
 
 export function WhatsAppAIOrderCard({
   result,
+  verificationStatus,
   onViewDetails,
   onEditOrder,
   onSendToApproval,
   onConfirmOrder,
   onRejectOrder,
+  onRegisterCustomer,
 }: WhatsAppAIOrderCardProps) {
   const isFinalized = result.status !== "draft";
+  const canAutoConfirm = verificationStatus === "REGISTERED";
 
   return (
     <div className="mt-2.5 rounded-xl border border-[#E5E7EB] bg-white p-3.5 text-[#111827] shadow-sm">
@@ -148,19 +153,31 @@ export function WhatsAppAIOrderCard({
           <Pencil className="h-3.5 w-3.5" />
           Edit Order
         </Button>
+        {verificationStatus === "UNKNOWN" && onRegisterCustomer && !isFinalized && (
+          <Button size="sm" variant="default" onClick={onRegisterCustomer}>
+            Register Customer
+          </Button>
+        )}
         <Button
           size="sm"
           variant="secondary"
-          disabled={isFinalized}
+          disabled={isFinalized || verificationStatus === "INVALID"}
           onClick={onSendToApproval}
         >
           <ShieldAlert className="h-3.5 w-3.5 text-[#F59E0B]" />
-          Send to Approval Center
+          {verificationStatus === "UNKNOWN" || verificationStatus === "BLOCKED"
+            ? "Manual Review"
+            : "Send to Approval Center"}
         </Button>
         <Button
           size="sm"
           variant="success"
-          disabled={isFinalized}
+          disabled={isFinalized || !canAutoConfirm}
+          title={
+            !canAutoConfirm
+              ? "Order cannot be confirmed until the customer phone number is registered."
+              : undefined
+          }
           onClick={onConfirmOrder}
         >
           <CheckCircle2 className="h-3.5 w-3.5" />

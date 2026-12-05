@@ -1,5 +1,6 @@
 export type WhatsAppDeliveryStatus = "sent" | "delivered" | "read";
 export type WhatsAppMessageType = "text" | "image" | "voice";
+export type CustomerVerificationStatus = "REGISTERED" | "UNKNOWN" | "INVALID" | "BLOCKED";
 
 export interface WhatsAppExtractedProduct {
   id: string;
@@ -47,6 +48,8 @@ export interface WhatsAppConversation {
   customerName: string;
   customerSubtitle: string;
   phone: string;
+  senderPhone?: string;
+  blocked?: boolean;
   category: "Wholesale" | "Regular Khaata" | "Retail";
   online: boolean;
   unreadCount: number;
